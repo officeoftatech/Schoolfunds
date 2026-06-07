@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schoolfunds | Premium Global Opportunity & Mobility Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* BRAND PALETTE CONFIGURATION */
+        :root {
+            --brand-gold: #fba933;
+            --brand-navy: #0b121f;
+            --brand-offwhite: #f5f5f7;
+            --brand-ivory: #f1e7d4;
+            --text-dark: #121824;
+            --text-light: #ffffff;
+            --text-muted: #626c7e;
+            --container-max: 1440px;
+            --transition-premium: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            
+            /* Font Definitions */
+            --primary-header-font: 'Luxi Sans', 'Inter', 'Segoe UI', sans-serif;
+            --body-text-font: 'Alegreya Sans', sans-serif;
+        }
+
+        /* CORE SYSTEM RESET & INTERACTION BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--body-text-font);
+            background-color: #ffffff;
+            color: var(--text-dark);
+            line-height: 1.65;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--primary-header-font);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--brand-navy);
+        }
+
+        a, button {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-premium);
+            cursor: pointer;
+        }
+
+        /* Accessibility Focus Ring */
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--brand-gold);
+            outline-offset: 2px;
+        }
+
+        /* FLOATING GOLD GRADIENT EFFECTS BACKGROUND AMBIENCE */
+        .gold-glow-orb {
+            position: absolute;
+            width: clamp(300px, 40vw, 600px);
+            height: clamp(300px, 40vw, 600px);
+            background: radial-gradient(circle, rgba(251, 169, 51, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(40px);
+            animation: floatGlow 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(30px) scale(1.05); }
+        }
+
+        /* STICKY HEADER NAVIGATION WITH PREMIUM MOBILE CONTROL */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(11, 18, 31, 0.06);
+            padding: 1.1rem 5%;
+        }
+
+        .nav-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* SCHOOLFUNDS LOGO WITH TIGHT INTER-SQUARE SPACING */
+        .sf-brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            user-select: none;
+            z-index: 1001;
+        }
+
+        .sf-logo-svg {
+            width: 44px;
+            height: 44px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .sf-logo-text {
+            font-family: 'Candara', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--brand-navy);
+            letter-spacing: -0.04em;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(1.2rem, 2vw, 2.25rem);
+        }
+
+        nav a {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--brand-navy);
+            opacity: 0.8;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        nav a:hover, nav a:focus {
+            opacity: 1;
+            color: var(--brand-gold);
+        }
+
+        .nav-cta {
+            background-color: var(--brand-navy);
+            color: var(--text-light) !important;
+            padding: 0.7rem 1.4rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 1 !important;
+        }
+
+        .nav-cta:hover, .nav-cta:focus {
+            background-color: var(--brand-gold);
+            color: var(--brand-navy) !important;
+            transform: translateY(-2px);
+        }
+
+        /* MOBILE MENU BURGER ICON */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 1001;
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        .mobile-toggle span {
+            width: 100%;
+            height: 2px;
+            background-color: var(--brand-navy);
+            transition: var(--transition-premium);
+            transform-origin: left center;
+        }
+
+        /* CINEMATIC HERO SECTION ARCHITECTURE */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 10rem 5% 6rem 5%;
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.25;
+            z-index: 0;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: clamp(2rem, 5vw, 4rem);
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 5vw, 4.8rem);
+            line-height: 1.05;
+            color: var(--text-light);
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+            opacity: 0.85;
+            margin-bottom: 3rem;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* HIGH DEFINITION GLOBAL MAP INTERACTION CONTAINER */
+        .map-wrapper-container {
+            position: relative;
+            width: 100%;
+            height: clamp(300px, 35vw, 450px);
+            background: radial-gradient(circle, rgba(251, 169, 51, 0.05) 0%, transparent 80%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hd-global-map {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1000&q=80') center/contain no-repeat;
+            opacity: 0.4;
+            filter: grayscale(1) invert(1);
+        }
+
+        /* BUTTON MECHANICS */
+        .btn-sf-primary {
+            background-color: var(--brand-gold);
+            color: var(--brand-navy);
+            padding: 1.1rem 2.4rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 4px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-sf-primary:hover, .btn-sf-primary:focus {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(251, 169, 51, 0.3);
+        }
+
+        /* INFINITE SCROLLING MARQUEE PARTNERSHIPS */
+        .marquee-container {
+            background-color: #ffffff;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid rgba(11, 18, 31, 0.06);
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: calc(250px * 10);
+            animation: scrollMarquee 25s linear infinite;
+        }
+
+        .marquee-item {
+            width: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--primary-header-font);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 5)); }
+        }
+
+        /* ABOUT PURPOSE INTERLUDE STRIP */
+        .about-statement-strip {
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            padding: clamp(4rem, 8vw, 6.5rem) 5%;
+            position: relative;
+            z-index: 5;
+            width: 100%;
+        }
+
+        .about-statement-grid {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.75fr 1.25fr;
+            gap: clamp(2rem, 5vw, 4.5rem);
+            align-items: center;
+            width: 100%;
+        }
+
+        .about-statement-grid h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--text-light);
+            border-left: 4px solid var(--brand-gold);
+            padding-left: 1.75rem;
+        }
+
+        .about-statement-grid p {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* SERVICES SECTION WITH AI-STYLE GLOW EFFECTS */
+        .services-section {
+            padding: clamp(4rem, 8vw, 8rem) 5% 2rem 5%;
+            background-color: #ffffff;
+            position: relative;
+            width: 100%;
+        }
+
+        .section-header-block {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto clamp(2.5rem, 6vw, 4.5rem) auto;
+        }
+
+        .section-header-block span {
+            color: var(--brand-gold);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            display: block;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-header-block h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.2;
+        }
+
+        .services-layout-grid {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 100%, 360px), 1fr));
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        .service-ecosystem-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+            border: 1px solid rgba(11, 18, 31, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .service-ecosystem-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(251, 169, 51, 0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .service-ecosystem-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-ecosystem-card:hover, .service-ecosystem-card:focus-within {
+            transform: translateY(-5px);
+            border-color: var(--brand-gold);
+            box-shadow: 0 10px 30px rgba(251, 169, 51, 0.15);
+        }
+
+        .card-hd-visual-frame {
+            width: 100%;
+            height: 180px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1.75rem;
+            background-color: var(--brand-offwhite);
+        }
+
+        .card-hd-visual-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-premium);
+        }
+
+        .service-ecosystem-card:hover .card-hd-visual-frame img {
+            transform: scale(1.06);
+        }
+
+        .service-ecosystem-card h3 {
+            font-size: clamp(1.35rem, 2vw, 1.6rem);
+            margin-bottom: 1rem;
+        }
+
+        .service-ecosystem-card p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-card-action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(11, 18, 31, 0.08);
+            padding-top: 1.5rem;
+            font-weight: 700;
+            gap: 1rem;
+        }
+
+        .btn-txt-link {
+            color: var(--brand-navy);
+            font-size: 0.95rem;
+        }
+        .btn-txt-link:hover, .btn-txt-link:focus {
+            color: var(--brand-gold);
+        }
+
+        .btn-action-apply {
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            padding: 0.6rem 1.3rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .btn-action-apply:hover, .btn-action-apply:focus {
+            background-color: var(--brand-gold);
+            color: var(--brand-navy);
+        }
+
+        /* PREMIUM DYNAMIC DEMARCATION SEGMENT BLOCK */
+        .section-demarcation-block {
+            width: 100%;
+            padding: 2rem 5%;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .demarcation-gradient-line {
+            width: 100%;
+            max-width: var(--container-max);
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, rgba(11, 18, 31, 0.15) 30%, var(--brand-gold) 50%, rgba(11, 18, 31, 0.15) 70%, transparent 100%);
+            opacity: 0.8;
+        }
+
+        /* DEDICATED BLOCKED ACCOUNTS FEATURE-SECTION WITH VECTOR GLOBAL MAP OVERLAY */
+        .blocked-accounts-feature-section {
+            padding: clamp(4rem, 8vw, 6.5rem) 5% clamp(4rem, 8vw, 8.5rem) 5%;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .blocked-accounts-feature-section::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1200&q=80');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            opacity: 0.04;
+            filter: grayscale(1);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ba-split-grid {
+            position: relative;
+            z-index: 2;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: clamp(2.5rem, 6vw, 5.5rem);
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .ba-left-identity-card {
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(11, 18, 31, 0.12);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .ba-left-identity-card h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-light);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .ba-left-identity-card h5 {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--brand-gold);
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+
+        .ba-left-identity-card p {
+            font-size: clamp(1.05rem, 2vw, 1.15rem);
+            opacity: 0.85;
+            line-height: 1.7;
+            margin-bottom: 3.5rem;
+        }
+
+        .ba-hd-frame {
+            width: 100%;
+            height: 220px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .ba-hd-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ba-right-content-panel {
+            width: 100%;
+        }
+
+        .ba-right-content-panel h3 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            margin-bottom: 1rem;
+            color: var(--brand-navy);
+        }
+
+        .ba-right-content-panel > p {
+            font-size: clamp(1.1rem, 2vw, 1.2rem);
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .ba-visa-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+            width: 100%;
+        }
+
+        .ba-metric-tier-card {
+            border: 1px solid var(--brand-gold);
+            background-color: var(--brand-offwhite);
+            border-radius: 6px;
+            padding: 2rem;
+        }
+
+        .ba-metric-tier-card h4 {
+            font-size: 1.25rem;
+            color: var(--brand-navy);
+            margin-bottom: 1rem;
+        }
+
+        .ba-value-annum {
+            font-size: clamp(1.4rem, 2vw, 1.75rem);
+            color: var(--brand-gold);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .ba-value-month {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .ba-service-list-block h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--brand-gold);
+            display: inline-block;
+            padding-bottom: 0.25rem;
+        }
+
+        .ba-service-ul {
+            margin-bottom: 3.5rem;
+            list-style: none;
+        }
+
+        .ba-service-ul li {
+            font-size: clamp(1.05rem, 2vw, 1.15rem);
+            color: var(--text-dark);
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .ba-service-ul li i {
+            color: var(--brand-gold);
+            font-size: 1rem;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .ba-coverage-footer-box {
+            background-color: var(--brand-offwhite);
+            border-left: 4px solid var(--brand-navy);
+            padding: 1.5rem 2rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .ba-coverage-footer-box h5 {
+            font-size: 1.2rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .ba-coverage-footer-box p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        /* WHY SCHOOLFUNDS SECTION */
+        .why-schoolfunds-section {
+            padding: clamp(4rem, 8vw, 8rem) 5%;
+            background-color: var(--brand-offwhite);
+            position: relative;
+            width: 100%;
+        }
+
+        .why-section-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: clamp(2.5rem, 6vw, 5.5rem);
+            align-items: center;
+            width: 100%;
+        }
+
+        .why-statement-content p {
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            color: var(--brand-navy);
+            line-height: 1.65;
+            margin-bottom: 2rem;
+        }
+
+        .why-statement-content .why-body-secondary {
+            color: var(--text-muted);
+            font-size: clamp(1.05rem, 2vw, 1.15rem);
+            font-weight: 400;
+            line-height: 1.65;
+        }
+
+        .infographic-wrapper-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.1rem;
+            width: 100%;
+        }
+
+        .infographic-pill {
+            background-color: var(--brand-ivory);
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            color: var(--brand-navy);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-left: 6px solid var(--brand-gold);
+            width: 100%;
+        }
+
+        /* DYNAMIC COUNTER METRICS BAR SECTION */
+        .stats-counter-bar {
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            padding: clamp(4rem, 6vw, 6rem) 5%;
+            text-align: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .stats-grid-wrapper {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            width: 100%;
+        }
+
+        .counter-metric-item h3 {
+            font-size: clamp(2.8rem, 5vw, 3.8rem);
+            color: var(--brand-gold);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .counter-metric-item p {
+            font-size: 0.95rem;
+            opacity: 0.75;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* PROCESS TIMELINE SECTION */
+        .workflow-section {
+            padding: clamp(4rem, 8vw, 8rem) 5%;
+            background-color: #ffffff;
+            width: 100%;
+        }
+
+        .timeline-flex-container {
+            max-width: var(--container-max);
+            margin: 4rem auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .timeline-flex-container::before {
+            content: '';
+            position: absolute;
+            top: 32px; left: 10%; width: 80%; height: 2px;
+            background: rgba(251, 169, 51, 0.25);
+            z-index: 1;
+        }
+
+        .timeline-node-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .node-counter-bubble {
+            width: 64px;
+            height: 64px;
+            background-color: var(--brand-ivory);
+            border: 2px solid var(--brand-gold);
+            color: var(--brand-navy);
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.75rem auto;
+            transition: var(--transition-premium);
+        }
+
+        .timeline-node-item:hover .node-counter-bubble {
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            border-color: var(--brand-navy);
+        }
+
+        .timeline-node-item h4 {
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+
+        /* CINEMATIC SPORTS PLACEMENTS ARCHITECTURE */
+        .sports-cinematic-section {
+            background: linear-gradient(rgba(11, 18, 31, 0.88), rgba(11, 18, 31, 0.95)), 
+                        url('https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--text-light);
+            padding: clamp(5rem, 9vw, 9rem) 5%;
+            position: relative;
+            width: 100%;
+        }
+
+        .sports-inner-wrapper {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .sports-text-block {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .sports-premium-tag {
+            color: var(--brand-gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .sports-inner-wrapper h2 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.15;
+        }
+
+        .sports-feature-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: clamp(3rem, 5vw, 5rem);
+            width: 100%;
+        }
+
+        .sports-feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 4px solid var(--brand-gold);
+            border-radius: 6px;
+            padding: 2.5rem;
+        }
+
+        .sports-feature-card h4 {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* DIRECT INTEGRATED APPLICATION PATHWAYS MATRIX */
+        .gateway-apply-section {
+            padding: clamp(4rem, 8vw, 8rem) 5%;
+            background-color: #ffffff;
+            width: 100%;
+        }
+
+        .gateway-layout-matrix {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(clamp(240px, 100%, 290px), 1fr));
+            gap: 1.75rem;
+            width: 100%;
+        }
+
+        .gateway-routing-card {
+            border: 1px solid rgba(11, 18, 31, 0.09);
+            border-radius: 6px;
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 240px;
+        }
+
+        .gateway-routing-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .gateway-routing-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-gateway-action {
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            text-align: center;
+            padding: 0.9rem;
+            border-radius: 4px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .btn-gateway-action:hover, .btn-gateway-action:focus {
+            background-color: var(--brand-gold);
+            color: var(--brand-navy);
+        }
+
+        /* PREMIUM FOOTER TERMINATION SYSTEMS */
+        footer {
+            background-color: var(--brand-navy);
+            color: var(--text-light);
+            padding: clamp(4rem, 6vw, 6rem) 5% 2.5rem 5%;
+            width: 100%;
+        }
+
+        .footer-segmentation-grid {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 0.8fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            padding-bottom: 4.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            width: 100%;
+        }
+
+        .footer-brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            user-select: none;
+        }
+
+        .footer-brand-lockup .sf-logo-text {
+            color: var(--text-light);
+            font-size: 1.6rem;
+            letter-spacing: -0.04em;
+        }
+
+        .footer-nav-column h5, .footer-contact-column h5 {
+            color: var(--brand-gold);
+            margin-bottom: 1.5rem;
+            font-family: var(--primary-header-font);
+            font-size: 1.1rem;
+        }
+
+        .footer-contact-row-entry {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .footer-contact-row-entry i {
+            color: var(--brand-gold);
+            flex-shrink: 0;
+        }
+
+        .footer-copyright-text {
+            text-align: center; 
+            margin-top: 3rem; 
+            opacity: 0.4; 
+            font-size: 0.9rem;
+            letter-spacing: 0.01em;
+            padding: 0 1rem;
+        }
+
+        /* FLOATING CONNECTIVITY HUD */
+        .floating-chat-anchor {
+            position: fixed;
+            bottom: clamp(20px, 4vw, 35px);
+            right: clamp(20px, 4vw, 35px);
+            background-color: #25d366;
+            color: white;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 2.2rem;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .floating-chat-anchor:hover, .floating-chat-anchor:focus {
+            transform: scale(1.08);
+        }
+
+        /* RESPONSIVE MEDIA ARCHITECTURE QUERY PATHS */
+        
+        /* Tablets & Smaller Desktops */
+        @media (max-width: 1023px) {
+            header {
+                padding: 1rem 5%;
+            }
+
+            .mobile-toggle { 
+                display: flex; 
+            }
+
+            nav {
+                position: fixed;
+                top: 0; 
+                left: 100%;
+                width: 100%; 
+                height: 100vh;
+                background-color: rgba(11, 18, 31, 0.98);
+                backdrop-filter: blur(30px);
+                -webkit-backdrop-filter: blur(30px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            nav.mobile-active {
+                transform: translateX(-100%);
+            }
+
+            nav a {
+                color: var(--text-light);
+                font-size: 1.4rem;
+            }
+
+            .nav-cta {
+                padding: 0.9rem 2.5rem;
+                font-size: 1.1rem;
+            }
+
+            .hero-grid, .why-section-container, .about-statement-grid, .footer-segmentation-grid, .ba-split-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-content p, .about-statement-grid h2 {
+                margin-left: auto; 
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .about-statement-grid h2 {
+                border-left: none;
+                border-bottom: 4px solid var(--brand-gold);
+                padding-left: 0;
+                padding-bottom: 1rem;
+                display: inline-block;
+            }
+
+            .footer-brand-lockup {
+                justify-content: center;
+            }
+
+            .footer-contact-row-entry {
+                justify-content: center;
+            }
+
+            .timeline-flex-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .timeline-flex-container::before { 
+                display: none; 
+            }
+        }
+
+        /* Small Mobile Form Factors */
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-actions a {
+                width: 100%;
+                margin-left: 0 !important;
+            }
+            .ba-left-identity-card {
+                padding: 2rem 1.25rem;
+            }
+        }
+
+        /* Large Ultra-Wide Display System Guards */
+        @media (min-width: 1440px) {
+            .nav-container, .hero-grid, .about-statement-grid, .services-layout-grid, .ba-split-grid, .why-section-container, .timeline-flex-container, .sports-inner-wrapper, .gateway-layout-matrix, .footer-segmentation-grid {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gold-glow-orb" style="top: 15%; right: 5%;"></div>
+    <div class="gold-glow-orb" style="top: 60%; left: -10%;"></div>
+
+    <header>
+        <div class="nav-container">
+            <div class="sf-brand-logo">
+                <svg class="sf-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="22" y="14" width="26" height="26" rx="1.5" fill="#fba933"/>
+                    <rect x="22" y="52" width="26" height="26" rx="1.5" fill="#fba933"/>
+                    <rect x="52" y="33" width="26" height="26" rx="1.5" fill="#fba933"/>
+                    <text x="49" y="62" style="font-family: 'Candara', 'Alegreya Sans', sans-serif;" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle">S</text>
+                </svg>
+                <span class="sf-logo-text">Schoolfunds</span>
+            </div>
+            <nav id="mainNav" aria-label="Main Navigation">
+                <a href="#services">Services</a>
+                <a href="#blocked-accounts">Blocked Accounts</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#process">Our Process</a>
+                <a href="#sports">Sports Mobility</a>
+                <a href="#apply" class="nav-cta">Apply Now</a>
+            </nav>
+            <button class="mobile-toggle" id="burgerMenu" onclick="toggleMobileNav()" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero-section" id="home">
+        <video class="hero-video-bg" autoplay muted loop playsinline aria-hidden="true">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-star-field-background-background-of-stars-moving-in-space-41617-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-grid">
+            <div class="hero-content">
+                <h1>STUDY.<br>PLAY.<br><span style="color: var(--brand-gold);">GO GLOBAL.</span></h1>
+                <p>International Education, Financial Facilitation &amp; Global Opportunity Platform. Empowering emerging capability structures via institutional integration pipelines.</p>
+                <div class="hero-actions">
+                    <a href="#apply" class="btn-sf-primary">Apply Now</a>
+                </div>
+            </div>
+            
+            <div class="map-wrapper-container" aria-hidden="true">
+                <div class="hd-global-map"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-container" aria-hidden="true">
+        <div class="marquee-track">
+            <div class="marquee-item"><i class="fa-solid fa-university"></i> MALTA ADMISSIONS</div>
+            <div class="marquee-item"><i class="fa-solid fa-shield-halved"></i> BLOCKED ACCOUNTS</div>
+            <div class="marquee-item"><i class="fa-solid fa-futbol"></i> CROATIA PATHWAYS</div>
+            <div class="marquee-item"><i class="fa-solid fa-building-columns"></i> PROOF OF FUNDS</div>
+            <div class="marquee-item"><i class="fa-solid fa-passport"></i> THAI ADMISSIONS</div>
+            <div class="marquee-item"><i class="fa-solid fa-university"></i> MALTA ADMISSIONS</div>
+            <div class="marquee-item"><i class="fa-solid fa-shield-halved"></i> BLOCKED ACCOUNTS</div>
+            <div class="marquee-item"><i class="fa-solid fa-futbol"></i> CROATIA PATHWAYS</div>
+            <div class="marquee-item"><i class="fa-solid fa-building-columns"></i> PROOF OF FUNDS</div>
+            <div class="marquee-item"><i class="fa-solid fa-passport"></i> THAI ADMISSIONS</div>
+        </div>
+    </div>
+
+    <section class="about-statement-strip">
+        <div class="about-statement-grid">
+            <h2>ABOUT<br>SCHOOLFUNDS</h2>
+            <p>Schoolfunds is an international education and financial facilitation platform dedicated to helping Africans access global opportunities. We facilitate Blocked Accounts, Proof of Funds, and university admissions in Thailand and Malta alongside unique European football placements.</p>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="section-header-block">
+            <span>Ecosystem Matrix</span>
+            <h2>Our Core Service Areas</h2>
+        </div>
+        <div class="services-layout-grid">
+            <div class="service-ecosystem-card">
+                <div>
+                    <div class="card-hd-visual-frame">
+                        <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=600&q=80" alt="Secure Verification Infrastructure">
+                    </div>
+                    <h3>Blocked Accounts</h3>
+                    <p>End-to-end configuration support fulfilling strict regulatory framework criteria requested by EU immigration verification paths.</p>
+                </div>
+                <div class="service-card-action-bar">
+                    <a href="#blocked-accounts" class="btn-txt-link">Learn More <span class="sr-only">about Blocked Accounts</span></a>
+                    <a href="https://forms.gle/rzzi6tdo3MChTdaD7" target="_blank" rel="noopener" class="btn-action-apply">Apply</a>
+                </div>
+            </div>
+            
+            <div class="service-ecosystem-card">
+                <div>
+                    <div class="card-hd-visual-frame">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="Financial Liquidity Coordination">
+                    </div>
+                    <h3>Proof of Funds (PoF)</h3>
+                    <p>Transparent and compliant financial support options built to satisfy international visa mobility documentation baselines smoothly.</p>
+                </div>
+                <div class="service-card-action-bar">
+                    <a href="#apply" class="btn-txt-link">Learn More <span class="sr-only">about Proof of Funds</span></a>
+                    <a href="https://forms.gle/rzzi6tdo3MChTdaD7" target="_blank" rel="noopener" class="btn-action-apply">Apply</a>
+                </div>
+            </div>
+
+            <div class="service-ecosystem-card">
+                <div>
+                    <div class="card-hd-visual-frame">
+                        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80" alt="Global Institutional Hub">
+                    </div>
+                    <h3>University Admissions</h3>
+                    <p>Direct placement systems processing applications cleanly through accredited institutional networks based in Malta and Thailand.</p>
+                </div>
+                <div class="service-card-action-bar">
+                    <a href="#apply" class="btn-txt-link">Learn More <span class="sr-only">about University Admissions</span></a>
+                    <a href="#apply" class="btn-action-apply">Select Area</a>
+                </div>
+            </div>
+
+            <div class="service-ecosystem-card">
+                <div>
+                    <div class="card-hd-visual-frame">
+                        <img src="https://images.unsplash.com/photo-1510566337590-2fc1f21d0faa?auto=format&fit=crop&w=600&q=80" alt="Elite Athletic Placements">
+                    </div>
+                    <h3>Football Pathways</h3>
+                    <p>Structured training financing linked explicitly to professional club assignments across Croatia's competitive landscape.</p>
+                </div>
+                <div class="service-card-action-bar">
+                    <a href="#sports" class="btn-txt-link">Learn More <span class="sr-only">about Football Pathways</span></a>
+                    <a href="https://forms.gle/NSJN2MDCFmnvVACq8" target="_blank" rel="noopener" class="btn-action-apply">Apply</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-demarcation-block">
+        <div class="demarcation-gradient-line"></div>
+    </div>
+
+    <section class="blocked-accounts-feature-section" id="blocked-accounts">
+        <div class="ba-split-grid">
+            <div class="ba-left-identity-card">
+                <h2>BLOCKED<br>ACCOUNTS</h2>
+                <h5>Financial proof for visa applicants</h5>
+                <p>We provide end-to-end support for setting up and funding blocked accounts – a mandatory financial requirement for visa applicants to Germany and other EU countries.</p>
+                
+                <div class="ba-hd-frame">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=600&q=80" alt="Accredited Bank Account Statements and Financial Certificates">
+                </div>
+            </div>
+
+            <div class="ba-right-content-panel">
+                <h3>What is a Blocked Account?</h3>
+                <p>A financial requirement for visa applicants to prove sufficient living funds. Funds are released monthly after arrival in the destination country.</p>
+                
+                <div class="ba-visa-metrics-row">
+                    <div class="ba-metric-tier-card">
+                        <h4>Student Visa</h4>
+                        <span class="ba-value-annum">€11,904/year</span>
+                        <span class="ba-value-month">€992/month</span>
+                    </div>
+                    <div class="ba-metric-tier-card">
+                        <h4>Jobseeker Visa</h4>
+                        <span class="ba-value-annum">€13,092/year</span>
+                        <span class="ba-value-month">€1,091/month</span>
+                    </div>
+                </div>
+
+                <div class="ba-service-list-block">
+                    <h4>Our Service</h4>
+                    <ul class="ba-service-ul">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Account opening with accredited EU financial institutions</span></li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Structured funding support &amp; scholarship integration possibilities</span></li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Documentation guidance</span></li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Issuance of confirmation certificates</span></li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>Ongoing visa support</span></li>
+                    </ul>
+                </div>
+
+                <div class="ba-coverage-footer-box">
+                    <h5>Coverage</h5>
+                    <p>Primary market: Germany. Other EU countries available on request.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-counter-bar">
+        <div class="stats-grid-wrapper">
+            <div class="counter-metric-item">
+                <h3 class="stat-count" data-target="98">0</h3>
+                <p>Visa Success Ratio (%)</p>
+            </div>
+            <div class="counter-metric-item">
+                <h3 class="stat-count" data-target="14">0</h3>
+                <p>Global Partner Institutions</p>
+            </div>
+            <div class="counter-metric-item">
+                <h3 class="stat-count" data-target="1250">0</h3>
+                <p>Successful Placements</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-schoolfunds-section" id="why-us">
+        <div class="why-section-container">
+            <div class="why-statement-content">
+                <div class="section-header-block" style="text-align: left; margin: 0 0 2rem 0;">
+                    <span>System Advantages</span>
+                    <h2>Why Schoolfunds?</h2>
+                </div>
+                <p>Schoolfunds delivers a comprehensive ecosystem designed for success. Our structured support system combines international partnerships with financial facilitation processes, offering multiple global pathways for education and career advancement.</p>
+                <p class="why-body-secondary">With technology-driven coordination and personalized applicant guidance, we ensure every step of your journey is seamless and supported.</p>
+            </div>
+            <div class="infographic-wrapper-grid">
+                <div class="infographic-pill">Structured support system</div>
+                <div class="infographic-pill">International partnerships</div>
+                <div class="infographic-pill">Transparent processes</div>
+                <div class="infographic-pill">Technology-driven coordination</div>
+                <div class="infographic-pill">Multiple global pathways</div>
+                <div class="infographic-pill">Personalized applicant guidance</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="workflow-section" id="process">
+        <div class="section-header-block">
+            <span>Operational Track</span>
+            <h2>How Our Process Works</h2>
+        </div>
+        <div class="timeline-flex-container">
+            <div class="timeline-node-item">
+                <div class="node-counter-bubble">01</div>
+                <h4>Application Submission</h4>
+            </div>
+            <div class="timeline-node-item">
+                <div class="node-counter-bubble">02</div>
+                <h4>Screening &amp; Review</h4>
+            </div>
+            <div class="timeline-node-item">
+                <div class="node-counter-bubble">03</div>
+                <h4>Documentation &amp; Payment</h4>
+            </div>
+            <div class="timeline-node-item">
+                <div class="node-counter-bubble">04</div>
+                <h4>Partner Coordination</h4>
+            </div>
+            <div class="timeline-node-item">
+                <div class="node-counter-bubble">05</div>
+                <h4>Ongoing Support</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="sports-cinematic-section" id="sports">
+        <div class="sports-inner-wrapper">
+            <div class="sports-text-block">
+                <span class="sports-premium-tag">Elite Player Systems</span>
+                <h2>European Football Opportunities</h2>
+                <p>Configuring accelerated athletic pathways. We connect competitive continental capability directly with verified professional club platforms and tactical development rosters inside Croatia.</p>
+            </div>
+            <div class="sports-feature-panel">
+                <div class="sports-feature-card">
+                    <h4>Croatia Talent Pathways</h4>
+                    <p>Direct entry and localized trial assignments inside active regional club competitive pools.</p>
+                </div>
+                <div class="sports-feature-card">
+                    <h4>African Talent Development</h4>
+                    <p>Strategic deployment frameworks matching raw competitive talent profiles to European scouting parameters.</p>
+                </div>
+                <div class="sports-feature-card">
+                    <h4>Scholarship Frameworks</h4>
+                    <p>Coordinated options allowing athletes to safely verify educational compliance indicators alongside club careers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gateway-apply-section" id="apply">
+        <div class="section-header-block">
+            <span>System Portals</span>
+            <h2>Start Your Secure Application</h2>
+        </div>
+        <div class="gateway-layout-matrix">
+            <div class="gateway-routing-card">
+                <div>
+                    <h4>Blocked Accounts</h4>
+                    <p>Regulated security asset verification pipelines optimized for European student profiles.</p>
+                </div>
+                <a href="https://forms.gle/rzzi6tdo3MChTdaD7" target="_blank" rel="noopener" class="btn-gateway-action">Apply Now</a>
+            </div>
+            <div class="gateway-routing-card">
+                <div>
+                    <h4>Proof of Funds</h4>
+                    <p>Transparent balance verification validation paths configured cleanly to support immigration clearings.</p>
+                </div>
+                <a href="https://forms.gle/rzzi6tdo3MChTdaD7" target="_blank" rel="noopener" class="btn-gateway-action">Apply Now</a>
+            </div>
+            <div class="gateway-routing-card">
+                <div>
+                    <h4>Thailand Admissions</h4>
+                    <p>Direct academic application tracking through partner regional technology centers.</p>
+                </div>
+                <a href="https://forms.gle/mqCxC195CkJwZKo27" target="_blank" rel="noopener" class="btn-gateway-action">Apply Now</a>
+            </div>
+            <div class="gateway-routing-card">
+                <div>
+                    <h4>Malta Admissions</h4>
+                    <p>Schengen zone direct entry pathways processed securely at partner institutions.</p>
+                </div>
+                <a href="https://forms.gle/4vzHfwZamRjYH2479" target="_blank" rel="noopener" class="btn-gateway-action">Apply Now</a>
+            </div>
+            <div class="gateway-routing-card">
+                <div>
+                    <h4>Football Pathways</h4>
+                    <p>Registration engine for elite trials and selection scouting rosters based in Croatia.</p>
+                </div>
+                <a href="https://forms.gle/NSJN2MDCFmnvVACq8" target="_blank" rel="noopener" class="btn-gateway-action">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-segmentation-grid">
+            <div>
+                <div class="footer-brand-lockup">
+                    <svg class="sf-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="22" y="14" width="26" height="26" rx="1.5" fill="#fba933"/>
+                        <rect x="22" y="52" width="26" height="26" rx="1.5" fill="#fba933"/>
+                        <rect x="52" y="33" width="26" height="26" rx="1.5" fill="#fba933"/>
+                        <text x="49" y="62" style="font-family: 'Candara', 'Alegreya Sans', sans-serif;" font-size="52" font-weight="700" fill="#0b121f" text-anchor="middle">S</text>
+                    </svg>
+                    <span class="sf-logo-text">Schoolfunds</span>
+                </div>
+                <p style="opacity: 0.6; font-size: 1.05rem;">An internationally competitive, premium technology-enabled mobility platform driving financial facilitation and sports advancement pipelines cleanly.</p>
+            </div>
+            <div class="footer-nav-column">
+                <h5>Solutions</h5>
+                <p style="opacity: 0.7; margin-bottom: 0.5rem;">Financial Facilitation</p>
+                <p style="opacity: 0.7; margin-bottom: 0.5rem;">Academic Placements</p>
+                <p style="opacity: 0.7;">Athletic Pipelines</p>
+            </div>
+            <div class="footer-contact-column">
+                <h5>Contact</h5>
+                <div class="footer-contact-row-entry">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i><span>info@schoolfunds.africa</span>
+                </div>
+                <div class="footer-contact-row-entry">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>+2349165733191</span>
+                </div>
+            </div>
+        </div>
+        
+        <p class="footer-copyright-text">&copy; 2020 Schoolfunds Platform. Built for structured financing for education and global mobility. All rights reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/2349165733191" target="_blank" rel="noopener" class="floating-chat-anchor" aria-label="Connect via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        /* Interactive Luminescent Mouse Tracker Layout Logic */
+        document.querySelectorAll('.service-ecosystem-card, .ba-metric-tier-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        /* Dynamic Numerical Counter Loop Logic */
+        const counters = document.querySelectorAll('.stat-count');
+        const observerOptions = { threshold: 0.3 };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const target = entry.target;
+                    const countTo = parseInt(target.getAttribute('data-target'));
+                    let currentCount = 0;
+                    const duration = 2000;
+                    const increment = countTo / (duration / 16);
+                    
+                    const updateCount = () => {
+                        currentCount += increment;
+                        if(currentCount < countTo) {
+                            target.innerText = Math.floor(currentCount);
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            target.innerText = countTo + (countTo === 98 ? "%" : "+");
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(target);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        /* Premium Mobile Menu Drawer Logic */
+        const navMenu = document.getElementById('mainNav');
+        const burger = document.getElementById('burgerMenu');
+
+        function toggleMobileNav() {
+            const isActive = navMenu.classList.toggle('mobile-active');
+            burger.setAttribute('aria-expanded', isActive);
+            
+            if(isActive) {
+                burger.children[0].style.transform = "rotate(45deg) translateY(6px)";
+                burger.children[1].style.opacity = "0";
+                burger.children[2].style.transform = "rotate(-45deg) translateY(-6px)";
+            } else {
+                burger.children[0].style.transform = "none";
+                burger.children[1].style.opacity = "1";
+                burger.children[2].style.transform = "none";
+            }
+        }
+
+        // Close mobile drawer dynamically upon selection
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if(navMenu.classList.contains('mobile-active')) {
+                    toggleMobileNav();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
